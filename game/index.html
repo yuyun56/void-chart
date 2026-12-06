@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOID CHART — map the Kestrel Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>VOID CHART</h1>
+      <p class="tagline">Map the Kestrel Reach. Scan all six anomalies. Come home.</p>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="label">Hull</span><span class="value" id="hull">100%</span></div>
+      <div class="stat"><span class="label">Fuel</span><span class="value" id="fuel">100</span></div>
+      <div class="stat"><span class="label">Credits</span><span class="value" id="credits">0</span></div>
+      <div class="stat"><span class="label">Scanned</span><span class="value" id="scanned">0 / 6</span></div>
+      <div class="stat"><span class="label">Time</span><span class="value" id="timer">0:00</span></div>
+    </div>
+  </header>
+
+  <section class="play">
+    <div class="view">
+      <canvas id="game" width="920" height="640" aria-label="Star map"></canvas>
+      <div class="scanbar hidden" id="scanbar"><div class="scanfill" id="scanfills"></div><span id="scanlabel">SCANNING…</span></div>
+      <p class="message" id="message">Plot a course, pilot.</p>
+    </div>
+
+    <aside class="side">
+      <h2>Ship’s log</h2>
+      <ul class="log" id="log"></ul>
+      <h2>Chart</h2>
+      <canvas id="minimap" width="240" height="240" aria-label="Minimap"></canvas>
+      <h2>Controls</h2>
+      <ul class="controls">
+        <li><b>W A S D / arrows</b> — thrust</li>
+        <li><b>Space (hold)</b> — scan an anomaly in range</li>
+        <li><b>Click a marker</b> — set a nav beacon</li>
+        <li><b>P</b> — pause · <b>R</b> — restart</li>
+      </ul>
+      <p class="rule"><strong>Fuel</strong> burns while you thrust. Dock at the
+      gold station or grab green fuel cells. <strong>Hull</strong> takes hits
+      from asteroids — and the star is hot. Scan all <strong>6 anomalies</strong>
+      to complete the chart.</p>
+    </aside>
+  </section>
+
+  <footer class="foot">
+    <span>VOID CHART — a survey run in one page. No install, no network.</span>
+    <span>Seeded system: the same seed always charts the same Reach.</span>
+  </footer>
+</main>
+
+<div class="overlay" id="screen-start">
+  <div class="panel">
+    <h1 class="big">VOID CHART</h1>
+    <p class="big-tag">Map the Kestrel Reach. Scan all six anomalies. Come home.</p>
+    <div class="howto">
+      <h2>Briefing</h2>
+      <ol>
+        <li><strong>You are the survey pilot</strong> of the light ship <em>Kestrel</em>, dropped at the edge of an uncharted system. Six anomalies pulse out there — derelicts, ruins, signals nobody can explain.</li>
+        <li><strong>Fly</strong> with W A S D or the arrow keys. The star pulls at you; planets pull a little; asteroids do not forgive.</li>
+        <li><strong>Scan</strong> — drift within range of a pulsing anomaly and hold <strong>Space</strong>. A full scan is worth 100 credits and a line in the log.</li>
+        <li><strong>Watch the tanks.</strong> Thrust burns fuel. Refuel at the gold station or collect green fuel cells (+30).</li>
+        <li><strong>Finish the chart</strong> — scan all 6 anomalies and the mission is complete. Hull at zero, or fuel at zero far from home, ends it.</li>
+      </ol>
+      <p class="controls"><strong>Also:</strong> click any marker on the map to set a nav beacon; the dotted line shows the way. P pauses, R restarts.</p>
+    </div>
+    <button type="button" class="btn primary big-btn" id="btn-start">Launch ▶</button>
+    <p class="fine">Tip: thrust in short bursts. Gravity does half the flying for free.</p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="screen-end">
+  <div class="panel">
+    <h1 class="big" id="end-title">Chart complete!</h1>
+    <p class="big-tag" id="end-sub">All six anomalies scanned. The Reach is mapped.</p>
+    <div class="final-stats">
+      <div class="stat"><span class="label">Credits</span><span class="value" id="final-credits">0</span></div>
+      <div class="stat"><span class="label">Scanned</span><span class="value" id="final-scanned">0 / 6</span></div>
+      <div class="stat"><span class="label">Time</span><span class="value" id="final-time">0:00</span></div>
+      <div class="stat"><span class="label">Hull left</span><span class="value" id="final-hull">—</span></div>
+    </div>
+    <h2>Ship’s log</h2>
+    <ul class="log final" id="final-log"></ul>
+    <button type="button" class="btn primary big-btn" id="btn-again">Fly again ↻</button>
+  </div>
+</div>
+
+<script src="src/random.js"></script>
+<script src="src/system.js"></script>
+<script src="src/ship.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
